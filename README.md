@@ -1,9 +1,15 @@
 # 抽凭助手 v0.6
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Lee2277-t/vouching-sampler?include_prereleases&label=release)](https://github.com/Lee2277-t/vouching-sampler/releases/latest)
+[![Pages](https://img.shields.io/badge/Pages-%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-2ea44f)](https://lee2277-t.github.io/vouching-sampler/)
+
 给审计实习用的本地抽凭工具。**双击 `index.html` 就能用**（Chrome / Edge），不用装 Python、不用联网。
 
-> 仓库：<https://github.com/Lee2277-t/vouching-sampler>
-> 直接下载：<https://github.com/Lee2277-t/vouching-sampler/releases/latest>
+**[在线试用（免安装）](https://lee2277-t.github.io/vouching-sampler/)** · **[下载最新版 ZIP](https://github.com/Lee2277-t/vouching-sampler/releases/latest)**
+
+![抽凭助手界面](docs/preview.png)
+
 > 想改代码就 `git clone` 本仓库，跑一遍测试：`powershell -File test\run-all.ps1`（需要 node 与 python）
 
 ## 60 秒上手
@@ -238,13 +244,7 @@ test/fixture/              夹具 + 期望值 + 示例产出
 全部计算在浏览器本地完成，没有网络请求、没有埋点、没有外部字体。
 `wiring.test.js` 会检查页面里不存在任何 `http(s)` 外链、`fetch`、`XMLHttpRequest`，这条是自动守着的。
 
-
-![抽凭助手界面](docs/preview.png)
-
-**不想下载？** [在线试用](https://lee2277-t.github.io/awesome-lee2277/tools/vouching/)（同一份代码，纯前端，文件只在浏览器里读）
-
-**不想读文档？** [下载最新版 ZIP](../../releases/latest) → 解压 → 双击 index.html，就这样。仓库里也有 index.html，直接打开同样是完整功能。
-
 ---
 
 更多离线小工具（审计、文档、系统）见 [awesome-lee2277](https://github.com/Lee2277-t/awesome-lee2277)。
+六个工具一次下齐：[审计工具包 v1.0](https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.0-toolbox)。
