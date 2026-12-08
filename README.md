@@ -10,6 +10,15 @@
 
 ![抽凭助手界面](docs/preview.png)
 
+### 3 步演示
+
+![抽凭助手三步演示：示例数据 → 总体与样本 → 生成抽凭表](docs/demo.gif)
+
+<sub>真界面真数据：点「用示例数据试一下」→ 认出 48 笔 / 867,360.00（另有 12 笔因科目不含关键词排除，排除原因写在下面）→ 样本 25 笔、覆盖率 50.83% → 点「生成并下载抽凭表」，得到五页 xlsx。GIF 220 KB，看不清就往下读文字。</sub>
+
+六个工具按现场顺序串起来怎么用（抽凭 → 截止 → 勾稽 → 底稿 → 函证 → 对账）：
+**[审计实习第一天：6 个离线工具 30 分钟上手](https://github.com/Lee2277-t/awesome-lee2277/blob/main/docs/audit-toolbox-30min.md)**
+
 > 想改代码就 `git clone` 本仓库，跑一遍测试：`powershell -File test\run-all.ps1`（需要 node 与 python）
 
 ## 60 秒上手
