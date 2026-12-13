@@ -37,3 +37,35 @@ jobs:
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+  # 回归：独立 job，与 deploy 互不 needs（测试红了不挡发布，发布失败也不吞测试）。
+  # 仓库没有 package.json、也没有第三方依赖：用例只 require node: 内置模块、
+  # 仓库自己的 core.js 与 vendor/xlsx.full.min.js，所以没有 install 步骤。
+  # 文件顺序与 test/run-all.ps1 的 $suites 一致，显式列出而不是靠目录扫描。
+  #
+  # 写夹具说明：export.test.js 与 eval.test.js 会把合成夹具写回
+  # test/fixture/example_output.xlsx、example_evaluation.xlsx。这两个文件在仓库里
+  # 是跟踪的，且用例没有跳过开关；实测写入字节与 HEAD 完全一致、只有 mtime 变化，
+  # git 按内容判定，因此工作树不会变脏。最后一步把这件事钉死：一旦写出不同字节
+  # （例如 SheetJS 升级后 zip 里带了时间戳），job 直接红，而不是偷偷脏工作树。
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: run test suites
+        run: |
+          node --test --test-reporter=spec \
+            test/core.test.js \
+            test/export.test.js \
+            test/real.test.js \
+            test/formats.test.js \
+            test/limits.test.js \
+            test/eval.test.js \
+            test/wiring.test.js \
+            test/ui-smoke.test.js
+      - name: fixture writes must be byte-identical
+        run: |
+          git diff --exit-code -- test/fixture
